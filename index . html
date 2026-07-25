@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Government Middle School PHE Ward – Kiphire, Nagaland</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      line-height: 1.7;
+      color: #1e293b;
+      background: #f8fafc;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    .top-bar {
+      background: #1e3a2f;
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      padding: 8px 0;
+    }
+    .top-bar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .top-bar a { color: #f1f5f9; margin-left: 16px; }
+    .top-bar a:hover { color: #facc15; }
+
+    header {
+      background: #ffffff;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 24px;
+    }
+    .logo { display: flex; align-items: center; gap: 12px; }
+    #logoPreview img {
+      height: 60px;
+      width: auto;
+      border-radius: 8px;
+    }
+    .logo-icon {
+      width: 50px; height: 50px;
+      background: linear-gradient(135deg, #1e3a2f, #2d6a4f);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #facc15;
+      font-weight: 800;
+      font-size: 1rem;
+      text-align: center;
+      line-height: 1.2;
+      padding: 4px;
+    }
+    .logo-text h1 { font-size: 1.15rem; font-weight: 700; color: #0f172a; line-height: 1.2; }
+    .logo-text span { font-size: 0.82rem; color: #2d6a4f; font-weight: 600; }
+    .logo-text .motto { font-size: 0.72rem; color: #b45309; font-style: italic; }
+
+    nav ul { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+    nav ul li a {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #334155;
+      transition: color 0.2s;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+    }
+    nav ul li a:hover, nav ul li a.active { color: #1e3a2f; border-bottom-color: #2d6a4f; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { width: 26px; height: 3px; background: #334155; border-radius: 2px; }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a2f 0%, #2d6a4f 50%, #166534 100%);
+      color: white;
+      padding: 80px 0 60px;
+      text-align: center;
+    }
+    .hero::before { content: "🏫"; font-size: 4rem; display: block; margin-bottom: 16px; }
+    .hero h2 { font-size: 2.2rem; max-width: 750px; margin: 0 auto 12px; }
+    .hero .motto-hero { font-size: 1.2rem; color: #facc15; font-weight: 700; margin-bottom: 8px; letter-spacing: 2px; }
+    .hero p { font-size: 1rem; max-width: 700px; margin: 0 auto 32px; opacity: 0.92; }
+    .btn {
+      display: inline-block;
+      background: #facc15;
+      color: #1e3a2f;
+      font-weight: 700;
+      padding: 14px 36px;
+      border-radius: 40px;
+      font-size: 1rem;
+      transition: all 0.25s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+    .btn-outline { background: transparent; border: 2px solid white; color: white; margin-left: 12px; }
+    .btn-outline:hover { background: white; color: #1e3a2f; }
+
+    section { padding: 64px 0; }
+    .section-title {
+      text-align: center;
+      font-size: 1.9rem;
+      margin-bottom: 40px;
+      color: #0f172a;
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px; height: 4px;
+      background: linear-gradient(90deg, #2d6a4f, #facc15);
+      margin: 12px auto 0;
+      border-radius: 2px;
+    }
+    .bg-light { background: #f1f5f9; }
+    .bg-green-light { background: #ecfdf5; }
+
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 28px 22px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+      transition: transform 0.25s, box-shadow 0.25s;
+      text-align: center;
+    }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); }
+    .card .icon { font-size: 2.4rem; margin-bottom: 12px; }
+    .card h3 { font-size: 1.1rem; margin-bottom: 8px; color: #1e3a2f; }
+    .card p { color: #64748b; font-size: 0.92rem; }
+
+    .about-content { max-width: 850px; margin: 0 auto; }
+    .about-content h3 {
+      font-size: 1.35rem;
+      color: #1e3a2f;
+      margin-top: 28px;
+      margin-bottom: 10px;
+      border-left: 4px solid #2d6a4f;
+      padding-left: 14px;
+    }
+    .about-content h3:first-child { margin-top: 0; }
+    .about-content p { color: #475569; margin-bottom: 10px; }
+    .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-top: 16px; }
+    .value-tag {
+      background: #ecfdf5;
+      border: 1px solid #bbf7d0;
+      border-radius: 40px;
+      padding: 8px 16px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #166534;
+    }
+
+    .academics-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .acad-block {
+      background: white;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    .acad-block h3 { font-size: 1.15rem; color: #1e3a2f; margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+    .acad-block ul li { padding: 6px 0; color: #475569; display: flex; align-items: center; gap: 8px; font-size: 0.93rem; }
+    .acad-block ul li::before { content: "▸"; color: #2d6a4f; font-weight: 700; }
+    .acad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .admission-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .admission-box {
+      background: white;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    .admission-box h3 { font-size: 1.15rem; color: #1e3a2f; margin-bottom: 14px; }
+    .admission-box ul li { padding: 6px 0; color: #475569; display: flex; align-items: center; gap: 10px; font-size: 0.93rem; }
+    .admission-box ul li::before { content: "✓"; color: #2d6a4f; font-weight: 700; }
+
+    .news-events-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .news-block, .events-block {
+      background: white;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    .news-block h3, .events-block h3 { font-size: 1.15rem; color: #1e3a2f; margin-bottom: 14px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }
+    .news-block ul li, .events-block ul li { padding: 5px 0; color: #475569; font-size: 0.92rem; display: flex; align-items: center; gap: 8px; }
+    .news-block ul li::before { content: "📌"; }
+    .events-block ul li::before { content: "📅"; }
+
+    .gallery-tags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 700px; margin: 0 auto; }
+    .gallery-tags span {
+      background: white;
+      border: 1px solid #d1d5db;
+      border-radius: 30px;
+      padding: 8px 18px;
+      font-size: 0.88rem;
+      color: #1e3a2f;
+      font-weight: 500;
+      transition: all 0.2s;
+      cursor: default;
+    }
+    .gallery-tags span:hover { background: #1e3a2f; color: white; border-color: #1e3a2f; }
+
+    /* ===== IMAGE UPLOAD STYLES ===== */
+    .upload-area {
+      border: 2px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: #f8fafc;
+      margin: 16px 0;
+    }
+    .upload-area:hover {
+      border-color: #2d6a4f;
+      background: #ecfdf5;
+    }
+    .upload-area input { display: none; }
+    .upload-area label {
+      cursor: pointer;
+      color: #2d6a4f;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .upload-area small {
+      display: block;
+      color: #94a3b8;
+      font-size: 0.8rem;
+      margin-top: 4px;
+    }
+
+    #galleryGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    #galleryGrid .gal-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    #galleryGrid .empty-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: #94a3b8;
+      padding: 40px;
+    }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .contact-info-box h3 { font-size: 1.2rem; margin-bottom: 16px; color: #1e3a2f; }
+    .contact-info-box p { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; color: #475569; font-size: 0.95rem; }
+    .office-hours { background: #ecfdf5; border-radius: 10px; padding: 16px; margin-top: 16px; }
+    .office-hours h4 { font-size: 1rem; color: #1e3a2f; margin-bottom: 8px; }
+    .office-hours p { margin-bottom: 4px; font-size: 0.9rem; }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border 0.2s;
+      background: white;
+    }
+    .contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: #2d6a4f; box-shadow: 0 0 0 3px rgba(45,106,79,0.1); }
+    .contact-form textarea { resize: vertical; min-height: 110px; }
+    .btn-submit {
+      background: #1e3a2f;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      padding: 14px 36px;
+      border-radius: 40px;
+      font-size: 1rem;
+      transition: all 0.25s;
+    }
+    .btn-submit:hover { background: #2d6a4f; transform: translateY(-2px); }
+    .social-links { margin-top: 20px; display: flex; gap: 16px; flex-wrap: wrap; }
+    .social-links a {
+      display: inline-block;
+      background: #1e3a2f;
+      color: white;
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .social-links a:hover { background: #2d6a4f; transform: translateY(-2px); }
+
+    footer { background: #0f172a; color: #94a3b8; padding: 40px 0 24px; text-align: center; }
+    .footer-motto { font-size: 1.05rem; color: #facc15; font-weight: 600; margin-bottom: 8px; }
+    footer p { font-size: 0.9rem; margin-bottom: 4px; }
+    .copyright { margin-top: 16px; border-top: 1px solid #1e293b; padding-top: 16px; font-size: 0.85rem; }
+
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: white;
+        padding: 20px 24px;
+        box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        gap: 12px;
+        max-height: 80vh;
+        overflow-y: auto;
+      }
+      nav ul.open { display: flex; }
+      .hero h2 { font-size: 1.5rem; }
+      .hero p { font-size: 0.92rem; }
+      .hero { padding: 60px 0 50px; }
+      .btn-outline { margin-left: 0; margin-top: 12px; display: inline-block; }
+      .section-title { font-size: 1.5rem; }
+      .academics-wrapper, .admission-wrapper, .news-events-grid, .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container">
+      <span>📞 +91 81318 57070 | ✉️ gmspheward@gmail.com</span>
+      <div>
+        <a href="#">📘 Parent Portal</a>
+        <a href="#">🔐 Staff Login</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="logo">
+        <!-- Logo preview area -->
+        <div id="logoPreview">
+          <div class="logo-icon">GMS<br>PHE</div>
+        </div>
+        <div class="logo-text">
+          <h1>Government Middle School<br>PHE Ward</h1>
+          <span>Kiphire, Nagaland</span>
+          <div class="motto">Empower • Educate • Excel</div>
+        </div>
+      </div>
+      <nav>
+        <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </div>
+        <ul id="nav-menu">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#academics">Academics</a></li>
+          <li><a href="#admission">Admission</a></li>
+          <li><a href="#news">News &amp; Events</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="motto-hero">Empower • Educate • Excel</div>
+      <h2>Welcome to Government Middle School PHE Ward</h2>
+      <p>Welcome to Government Middle School PHE Ward, Kiphire, where education goes beyond the classroom. We are committed to nurturing young minds through quality education, strong moral values, and holistic development.</p>
+      <p style="font-size:0.92rem; opacity:0.85; max-width:600px; margin:0 auto 28px;">We believe every child has unique potential, and our mission is to inspire excellence in academics, leadership, creativity, sports, and community service.</p>
+      <div>
+        <a href="#admission" class="btn">Admissions Open</a>
+        <a href="#about" class="btn btn-outline">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="bg-green-light">
+    <div class="container">
+      <h2 class="section-title">Why Choose Us?</h2>
+      <div class="features-grid">
+        <div class="card"><div class="icon">📚</div><h3>Quality Education</h3><p>Comprehensive curriculum focused on academic excellence and holistic growth.</p></div>
+        <div class="card"><div class="icon">👩‍🏫</div><h3>Qualified & Dedicated Teachers</h3><p>Experienced educators committed to every child's success.</p></div>
+        <div class="card"><div class="icon">🛡️</div><h3>Safe & Inclusive Learning</h3><p>A secure, welcoming environment for all students.</p></div>
+        <div class="card"><div class="icon">💡</div><h3>Smart & Activity-Based Learning</h3><p>Modern teaching methods that make learning engaging.</p></div>
+        <div class="card"><div class="icon">⚽</div><h3>Sports & Cultural Excellence</h3><p>Robust programs for athletics, arts, and culture.</p></div>
+        <div class="card"><div class="icon">🌿</div><h3>Environmental Awareness</h3><p>Programmes that foster ecological responsibility.</p></div>
+        <div class="card"><div class="icon">🤝</div><h3>Strong Parent–School Partnership</h3><p>Collaborative approach involving families.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Us</h2>
+      <div class="about-content">
+        <h3>🏆 Our Motto</h3>
+        <p><strong>Empower • Educate • Excel</strong> — Our motto reflects our commitment to empowering students with knowledge, values, confidence, and skills to excel in every aspect of life.</p>
+
+        <h3>🔭 Our Vision</h3>
+        <p>To be a centre of excellence in education that nurtures knowledgeable, confident, compassionate, and responsible citizens who are prepared to contribute positively to society.</p>
+
+        <h3>🎯 Our Mission</h3>
+        <p>Our mission is to provide quality, learner-centred education that empowers every student to grow academically, morally, socially, and emotionally. We strive to foster creativity, critical thinking, discipline, and lifelong learning while promoting honesty, respect, responsibility, and integrity.</p>
+        <p>We are dedicated to creating a safe, inclusive, and supportive learning environment where every child is encouraged to excel in academics, sports, cultural activities, and community service. Through collaboration with parents and the community, we prepare students to become responsible citizens and future leaders.</p>
+
+        <h3>💎 Our Core Values</h3>
+        <div class="values-grid">
+          <span class="value-tag">Excellence</span>
+          <span class="value-tag">Integrity</span>
+          <span class="value-tag">Respect</span>
+          <span class="value-tag">Responsibility</span>
+          <span class="value-tag">Discipline</span>
+          <span class="value-tag">Innovation</span>
+          <span class="value-tag">Inclusiveness</span>
+          <span class="value-tag">Service to Society</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="academics" class="bg-light">
+    <div class="container">
+      <h2 class="section-title">Academics</h2>
+      <p style="text-align:center; max-width:700px; margin:-24px auto 32px; color:#475569;">The school follows the curriculum prescribed by the Department of School Education, Government of Nagaland, ensuring quality education and holistic development.</p>
+      <div class="academics-wrapper">
+        <div class="acad-block">
+          <h3>📖 Classes Offered</h3>
+          <div class="acad-grid">
+            <ul><li>Class I</li><li>Class II</li><li>Class III</li><li>Class IV</li></ul>
+            <ul><li>Class V</li><li>Class VI</li><li>Class VII</li><li>Class VIII</li></ul>
+          </div>
+        </div>
+        <div class="acad-block">
+          <h3>📚 Subjects</h3>
+          <div class="acad-grid">
+            <ul><li>English</li><li>Mathematics</li><li>Science</li><li>Social Science</li><li>Hindi</li></ul>
+            <ul><li>EVS</li><li>General Knowledge</li><li>Art Education</li><li>Physical Education</li></ul>
+          </div>
+        </div>
+        <div class="acad-block">
+          <h3>🖥️ Learning Facilities</h3>
+          <ul>
+            <li>Smart Classroom</li><li>Library</li><li>Mathematics Activities</li>
+            <li>Science Learning</li><li>Computer Education</li>
+            <li>Activity-Based Learning</li><li>Sports & Physical Education</li>
+          </ul>
+        </div>
+        <div class="acad-block">
+          <h3>🎭 Co-Curricular Activities</h3>
+          <ul>
+            <li>Literary Competitions</li><li>Quiz & Debate</li><li>Essay Writing</li>
+            <li>Art & Craft</li><li>Music & Dance</li><li>Sports & Games</li>
+            <li>Environmental Awareness Programmes</li><li>Cultural Programmes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="admission">
+    <div class="container">
+      <h2 class="section-title">Admission</h2>
+      <p style="text-align:center; font-size:1.05rem; font-weight:600; color:#1e3a2f; margin-bottom:24px;">🎓 Admissions Open — Classes I to VIII</p>
+      <div class="admission-wrapper">
+        <div class="admission-box">
+          <h3>📋 Eligibility & Requirements</h3>
+          <p style="color:#475569; margin-bottom:12px;">Admission is granted according to the guidelines of the Department of School Education, Government of Nagaland.</p>
+          <ul>
+            <li>Birth Certificate</li><li>Aadhaar Card (if available)</li>
+            <li>Previous School Transfer Certificate (if applicable)</li>
+            <li>Previous Report Card</li><li>Passport-Size Photographs</li>
+          </ul>
+        </div>
+        <div class="admission-box">
+          <h3>📝 Admission Process</h3>
+          <ul>
+            <li>Collect the Admission Form</li>
+            <li>Submit the completed application with required documents</li>
+            <li>Verification by the school</li>
+            <li>Admission confirmation</li>
+          </ul>
+          <p style="margin-top:16px; color:#475569; font-size:0.92rem;">For admission enquiries, please contact the school office during working hours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" class="bg-light">
+    <div class="container">
+      <h2 class="section-title">News & Events</h2>
+      <div class="news-events-grid">
+        <div class="news-block">
+          <h3>📰 Latest News</h3>
+          <ul>
+            <li>School Reopening Notice</li><li>Parent–Teacher Meetings</li>
+            <li>Examination Notifications</li><li>Admission Announcements</li>
+            <li>Holiday Notices</li><li>Academic Achievements</li>
+            <li>Government Circulars</li>
+          </ul>
+        </div>
+        <div class="events-block">
+          <h3>🎉 Annual Events</h3>
+          <ul>
+            <li>Republic Day Celebration</li><li>World Environment Day</li>
+            <li>International Yoga Day</li><li>Independence Day Celebration</li>
+            <li>Teachers' Day</li><li>Literary & Cultural Festival</li>
+            <li>Science Exhibition</li><li>Annual Sports Meet</li>
+            <li>Children's Day Celebration</li><li>Christmas Celebration</li>
+            <li>Annual Prize Distribution</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY WITH DIRECT IMAGE UPLOAD ===== -->
+  <section id="gallery">
+    <div class="container">
+      <h2 class="section-title">Gallery</h2>
+      <p style="text-align:center; color:#475569; margin-bottom:16px;">Our gallery showcases memorable moments from school life.</p>
+      
+      <div class="gallery-tags">
+        <span>School Campus</span><span>Classrooms</span><span>Morning Assembly</span>
+        <span>Cultural Programmes</span><span>Sports Meet</span><span>Science Exhibition</span>
+        <span>World Environment Day</span><span>Independence Day</span><span>Republic Day</span>
+        <span>Teachers' Day</span><span>Children's Day</span><span>Plantation Drive</span>
+        <span>Educational Tours</span><span>Competitions</span><span>Awards & Achievements</span>
+      </div>
+
+      <!-- IMAGE UPLOAD AREA -->
+      <div class="upload-area" id="galleryUploadArea">
+        <input type="file" id="galleryInput" accept="image/*" multiple>
+        <label for="galleryInput">
+          📸 <strong>Click here to add your school photos</strong><br>
+          <small>Select multiple images from your computer</small>
+        </label>
+      </div>
+
+      <!-- Gallery images will appear here -->
+      <div id="galleryGrid">
+        <div class="empty-msg">No photos yet. Click above to upload!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="bg-light">
+    <div class="container">
+      <h2 class="section-title">Contact Us</h2>
+      <div class="contact-grid">
+        <div class="contact-info-box">
+          <h3>📍 Government Middle School PHE Ward</h3>
+          <p>📍 PHE Ward, Kiphire District, Nagaland – 798611, India</p>
+          <p>📞 +91 81318 57070 &nbsp;|&nbsp; +91 98633 20144</p>
+          <p>✉️ gmspheward@gmail.com</p>
+          <div class="office-hours">
+            <h4>🕘 Office Hours</h4>
+            <p>Monday – Friday: 9:00 AM – 3:00 PM</p>
+            <p>Saturday: 9:00 AM – 12:30 PM</p>
+            <p>Sunday: Closed</p>
+          </div>
+          <div class="social-links">
+            <a href="#" target="_blank">📘 Facebook</a>
+            <a href="#" target="_blank">📷 Instagram</a>
+            <a href="#" target="_blank">▶️ YouTube</a>
+          </div>
+        </div>
+        <div>
+          <p style="margin-bottom:12px; color:#475569; font-weight:600;">Send Us a Message</p>
+          <form class="contact-form" id="contactForm">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <input type="tel" placeholder="Phone Number">
+            <input type="text" placeholder="Subject">
+            <textarea placeholder="Your Message..." required></textarea>
+            <button type="submit" class="btn-submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-motto">"Empowering Minds, Building Character, and Inspiring Excellence for a Better Tomorrow."</div>
+      <p style="font-size:1rem; font-weight:600; margin-bottom:4px;">Empower • Educate • Excel</p>
+      <p style="color:#64748b;">Government Middle School PHE Ward, Kiphire, Nagaland</p>
+      <div class="copyright">
+        <p>© 2026 Government Middle School PHE Ward, Kiphire, Nagaland. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== HAMBURGER MENU =====
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+    hamburger.addEventListener('click', () => { navMenu.classList.toggle('open'); });
+
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.getAttribute('href');
+        const target = document.querySelector(targetId);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        navMenu.classList.remove('open');
+        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+
+    // ===== CONTACT FORM =====
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Thank you! Your message has been sent. We will get back to you shortly.');
+      this.reset();
+    });
+
+    // ===== 🖼️ DIRECT IMAGE UPLOAD FOR LOGO =====
+    document.getElementById('logoPreview').addEventListener('click', function() {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = 'image/*';
+      input.onchange = function(e) {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function(ev) {
+            const preview = document.getElementById('logoPreview');
+            preview.innerHTML = '<img src="' + ev.target.result + '" alt="School Logo" style="height:60px; width:auto; border-radius:8px;">';
+          };
+          reader.readAsDataURL(file);
+        }
+      };
+      input.click();
+    });
+
+    // ===== 🖼️ DIRECT IMAGE UPLOAD FOR GALLERY =====
+    const galleryInput = document.getElementById('galleryInput');
+    const galleryGrid = document.getElementById('galleryGrid');
+
+    galleryInput.addEventListener('change', function(e) {
+      const files = e.target.files;
+      if (files.length > 0) {
+        // Remove empty message
+        const emptyMsg = galleryGrid.querySelector('.empty-msg');
+        if (emptyMsg) emptyMsg.remove();
+
+        for (let i = 0; i < files.length; i++) {
+          const reader = new FileReader();
+          reader.onload = function(ev) {
+            const img = document.createElement('img');
+            img.src = ev.target.result;
+            img.alt = 'School Photo';
+            img.className = 'gal-img';
+            galleryGrid.appendChild(img);
+          };
+          reader.readAsDataURL(files[i]);
+        }
+      }
+    });
+
+    // Also allow clicking the upload area to trigger file selection
+    document.getElementById('galleryUploadArea').addEventListener('click', function() {
+      galleryInput.click();
+    });
+  </script>
+</body>
+</html>
